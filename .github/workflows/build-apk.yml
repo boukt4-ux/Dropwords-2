@@ -1,0 +1,29 @@
+name: Build APK
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Giai nen va build
+        run: |
+          unzip -oq chu-roi-project.zip -d src
+          if [ -f index.html ]; then cp index.html src/app/src/main/assets/index.html; fi
+          gradle -p src assembleRelease -PverCode=$GITHUB_RUN_NUMBER
+          cp src/app/build/outputs/apk/release/app-release.apk ChuRoi-1.$GITHUB_RUN_NUMBER.apk
+      - name: Dang ban phat hanh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create v1.$GITHUB_RUN_NUMBER ChuRoi-1.$GITHUB_RUN_NUMBER.apk --title "Chu Roi 1.$GITHUB_RUN_NUMBER" --notes "Tai file APK ben duoi"
