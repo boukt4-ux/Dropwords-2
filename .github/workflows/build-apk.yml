@@ -32,6 +32,73 @@ jobs:
           echo "Zip: $ZIP | HTML: ${HTML:-dung ban trong zip}"
           unzip -oq "$ZIP" -d src
           if [ -n "$HTML" ]; then cp "$HTML" src/app/src/main/assets/index.html; fi
+          # ghep tu vung moi trong thu muc tuvung/
+          python3 - src/app/src/main/assets/index.html <<'PY'
+          import glob, json, os, re, sys
+
+          def fail(f, msg):
+              print(f"::error file={f}::{f}: {msg}")
+              sys.exit(1)
+
+          def load(f):
+              s = open(f, encoding="utf-8-sig").read()
+              a, b = s.find("{"), s.rfind("}")
+              if a < 0 or b < a:
+                  fail(f, "khong thay khoi { ... }")
+              s = s[a:b + 1]
+              s = re.sub(r"[ \t]*\[\d+(?:\s*[,\-]\s*\d+)*\]", "", s)          # bo so trich dan [1]
+              s = re.sub(r'(?m)^(\s*)(zh|cat|name|when|dialog|words)\s*:', r'\1"\2":', s)
+              s = re.sub(r",(\s*[\]}])", r"\1", s)                             # dau phay thua
+              try:
+                  return json.loads(s)
+              except json.JSONDecodeError as e:
+                  fail(f, f"sai dinh dang o dong {e.lineno}, cot {e.colno} ({e.msg})")
+
+          def rows(f, t, key, size):
+              v = t.get(key) or []
+              for i, r in enumerate(v, 1):
+                  if not (isinstance(r, list) and len(r) == size and all(isinstance(x, str) and x.strip() for x in r)):
+                      fail(f, f"{key} dong {i} phai co dung {size} muc: {str(r)[:60]}")
+              return v
+
+          html_path = sys.argv[1]
+          files = sorted(f for f in glob.glob("tuvung/*") if f.lower().endswith((".txt", ".json")))
+          topics, used = [], {}
+          for f in files:
+              m = re.match(r"(\d+)", os.path.basename(f))
+              if not m:
+                  fail(f, "ten file phai bat dau bang so, vi du 001-cung-dau.txt")
+              n = int(m[1])
+              if n in used:
+                  fail(f, f"trung so {n} voi {used[n]}")
+              used[n] = f
+              t = load(f)
+              for k in ("zh", "name"):
+                  if not str(t.get(k, "")).strip():
+                      fail(f, f"thieu muc {k}")
+              words = rows(f, t, "words", 6)
+              if not words:
+                  fail(f, "khong co tu nao")
+              for w in words:
+                  if w[0] not in w[3]:
+                      print(f"::warning file={f}::cau mau khong chua tu {w[0]}")
+              cat = str(t.get("cat") or "").strip()
+              if "|" in cat:
+                  fail(f, "muc cat chi duoc giu mot the loai")
+              topics.append({"id": 1000 + n, "zh": str(t["zh"]).replace("<", ""), "cat": cat or "Sơ cấp",
+                             "name": t["name"], "when": t.get("when", ""), "dialog": rows(f, t, "dialog", 3), "words": words})
+              print(f"OK {f}: {len(words)} tu")
+
+          if topics:
+              html = open(html_path, encoding="utf-8").read()
+              mark = "/* ---------- Dữ liệu phẳng"
+              if mark not in html or "t.id ?? ti" not in html:
+                  fail(html_path, "file html qua cu, hay dung ban 1.5 tro len")
+              data = json.dumps(topics, ensure_ascii=False).replace("</", "<\\/")
+              html = html.replace(mark, f"TOPICS.push(...{data});\n\n{mark}", 1)
+              open(html_path, "w", encoding="utf-8").write(html)
+              print(f"Da ghep {len(topics)} chu de tu tuvung/")
+          PY
           # so phien ban lay tu ten file html, vi du "Dropwords 1.4.html"
           VER=$(echo "$HTML" | grep -oE '[0-9]+\.[0-9]+' | tail -n1 || true)
           VER=${VER:-1.$GITHUB_RUN_NUMBER}
