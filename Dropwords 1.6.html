@@ -989,50 +989,6 @@ const TOPICS = [
 },
 /* ▼▼ DÁN CHỦ ĐỀ MỚI (nguyên khối { zh, cat, name, when, dialog, words },) NGAY DƯỚI DÒNG NÀY ▼▼
    Luôn dán ở CUỐI, không chèn giữa hay đổi thứ tự, để giữ tiến độ. Thiếu cat thì tính là "Sơ cấp". */
-{
-  zh: "宫",
-  cat: "Cung đấu",
-  name: "Cung đấu hậu cung",
-  when: "Dùng khi giao tiếp trong chốn thâm cung, thỉnh an, tranh sủng, luận tội hoặc ứng đối giữa hoàng đế, phi tần và cung nữ thái giám.",
-  dialog: [
-    ["给皇后娘娘请安，皇后娘娘万福金安。", "Gěi huánghòu niángniang qǐng'ān, huánghòu niángniang wànfú jīn'ān.", "Thỉnh an Hoàng hậu nương nương, chúc Hoàng hậu nương nương vạn phúc kim an."],
-    ["臣妾有罪，还请皇上恕罪。", "Chénqiè yǒuzuì, hái qǐng huángshang shùzuì.", "Thần thiếp có tội, xin Hoàng thượng thứ tội."],
-    ["都起来吧，各自回宫吧。", "Dōu qǐlái ba, gèzì huígōng ba.", "Đều đứng dậy cả đi, ai về cung nấy đi."],
-    ["奴才该死，求娘娘饶命！", "Núcái gāisǐ, qiú niángniang ráomìng!", "Nô tài đáng chết, xin nương nương tha mạng!"]
-  ],
-  words: [
-    ["皇上","huángshang","Hoàng thượng","皇上已经数月不进臣妾的宫门了。","Huángshang yǐjīng shùyuè bù jìn chénqiè de gōngmén le.","Hoàng thượng đã mấy tháng không bước vào cửa cung của thần thiếp rồi."],
-    ["皇后","huánghòu","Hoàng hậu","皇后乃六宫之主。","Huánghòu nǎi liùgōng zhī zhǔ.","Hoàng hậu là chủ của lục cung."],
-    ["太后","tàihòu","Thái hậu","臣妾拜见太后，愿太后凤体康健。","Chénqiè bàijiàn tàihòu, yuàn tàihòu fèngtǐ kāngjiàn.","Thần thiếp bái kiến Thái hậu, chúc Thái hậu phượng thể khang kiện."],
-    ["娘娘","niángniang","Nương nương","娘娘教诲，臣妾自当铭记在心。","Niángniang jiàohuì, chénqiè zì dāng míngjì zàixīn.","Lời dạy bảo của nương nương, thần thiếp xin khắc ghi trong lòng."],
-    ["贵妃","guìfēi","Quý phi","皇上重新册封她为贵妃。","Huángshang chóngxīn cèfēng tā wéi guìfēi.","Hoàng thượng sắc phong lại nàng làm Quý phi."],
-    ["妃嫔","fēipín","Phi tần","各宫妃嫔都来向皇后请安。","Gègōng fēipín dōu lái xiàng huánghòu qǐng'ān.","Phi tần các cung đều đến thỉnh an Hoàng hậu."],
-    ["贵人","guìrén","Quý nhân","沈贵人近日很得皇上宠爱。","Shěn Guìrén jìnrì hěn dé huángshang chǒng'ài.","Thẩm Quý nhân gần đây rất được Hoàng thượng sủng ái."],
-    ["常在","chángzài","Thường tại","她不过是个无宠的常在罢了。","Tā bùguò shì gè wúchǒng de chángzài bàle.","Nàng chẳng qua chỉ là một Thường tại thất sủng mà thôi."],
-    ["答应","dāying","Đáp ứng","皇上破例封她从答应做起。","Huángshang pòlì fēng tā cóng dāying zuòqǐ.","Hoàng thượng phá lệ phong nàng bắt đầu từ bậc Đáp ứng."],
-    ["小主","xiǎozhǔ","Tiểu chủ","小主刚进宫，根基还未稳。","Xiǎozhǔ gāng jìngōng, gēnjī hái wèi wěn.","Tiểu chủ mới vào cung, nền tảng vẫn chưa vững."],
-    ["王爷","wángye","Vương gia","多谢王爷相救。","Duōxiè wángye xiāngjiù.","Đa tạ Vương gia tương cứu."],
-    ["福晋","fújìn","Phúc tấn","福晋早该来向贵妃娘娘请安了。","Fújìn zǎo gāi lái xiàng guìfēi niángniang qǐng'ān le.","Phúc tấn đáng lẽ phải sớm đến thỉnh an Quý phi nương nương rồi."],
-    ["阿哥","āgē","A ca (hoàng tử)","当年本宫怀阿哥的时候害喜很厉害。","Dāngnián běngōng huái āgē de shíhou hàixǐ hěn lìhai.","Năm xưa khi bổn cung mang thai A ca, nghén rất dữ dội."],
-    ["公主","gōngzhǔ","Công chúa","曹贵人带温宜公主前来请安。","Cáo Guìrén dài Wēnyí Gōngzhǔ qiánlái qǐng'ān.","Tào Quý nhân đưa Ôn Nghi Công chúa đến thỉnh an."],
-    ["臣妾","chénqiè","Thần thiếp","臣妾不敢忘掉宫中的规矩。","Chénqiè bùgǎn wàngdiào gōngzhōng de guīju.","Thần thiếp không dám quên quy củ trong cung."],
-    ["本宫","běngōng","Bổn cung","本宫心里自然有数。","Běngōng xīnlǐ zìrán yǒushù.","Trong lòng bổn cung tự nhiên hiểu rõ."],
-    ["哀家","āijiā","Ai gia","哀家老了，管不了那么多。","Āijiā lǎo le, guǎnbuliǎo nàme duō.","Ai gia già rồi, không quản nổi nhiều chuyện như vậy."],
-    ["朕","zhèn","Trẫm","朕心甚慰，你退下吧。","Zhèn xīn shèn wèi, nǐ tuìxià ba.","Lòng trẫm rất vui, ngươi lui xuống đi."],
-    ["奴才","núcái","Nô tài","奴才奉旨意前来传话。","Núcái fèng zhǐyì qiánlái chuánhuà.","Nô tài phụng chỉ ý đến truyền lời."],
-    ["奴婢","núbì","Nô tỳ","奴婢实在不敢多嘴。","Núbì shízài bùgǎn duōzuǐ.","Nô tỳ thực sự không dám lắm lời."],
-    ["太监","tàijiàn","Thái giám","路上被小太监无心弄脏了衣裳。","Lùshang bèi xiǎo tàijiàn wúxīn nòngzāng le yīshang.","Trên đường bị tiểu thái giám vô tình làm bẩn y phục."],
-    ["宫女","gōngnǚ","Cung nữ","她本是华妃身边的宫女。","Tā běn shì Huáfēi shēnbiān de gōngnǚ.","Nàng vốn là cung nữ bên cạnh Hoa Phi."],
-    ["公公","gōnggong","Công công","多谢苏公公提醒。","Duōxiè Sū Gōnggong tíxǐng.","Đa tạ Tô công công nhắc nhở."],
-    ["姑姑","gūgu","Cô cô","姑姑是宫里的老姑姑了。","Gūgu shì gōnglǐ de lǎo gūgu le.","Cô cô là ma ma kỳ cựu trong cung rồi."],
-    ["太医","tàiyī","Thái y","快去请太医来看看！","Kuài qù qǐng tàiyī lái kànkan!","Mau đi mời Thái y tới xem thử!"],
-    ["侍卫","shìwèi","Thị vệ","外头这么多侍卫守着，进不来。","Wàitou zhème duō shìwèi shǒuzhe, jìnbulái.","Bên ngoài có nhiều thị vệ canh giữ như vậy, không vào được."],
-    ["秀女","xiùnǚ","Tú nữ","中秋时就开始三年一度的秀女大选了。","Zhōngqiū shí jiù kāishǐ sānnián yīdù de xiùnǚ dàxuǎn le.","Đến Trung thu là bắt đầu kỳ đại tuyển Tú nữ ba năm một lần rồi."],
-    ["请安","qǐng'ān","Thỉnh an","向皇后娘娘请安来迟了。","Xiàng huánghòu niángniang qǐng'ān láichí le.","Đến thỉnh an Hoàng hậu nương nương muộn rồi."],
-    ["万福金安","wànfú jīn'ān","Vạn phúc kim an","参见莞贵人，贵人万福金安。","Cānjiàn Wǎn Guìrén, guìrén wànfú jīn'ān.","Tham kiến Hoàn Quý nhân, chúc Quý nhân vạn phúc kim an."],
-    ["告退","gàotuì","Cáo lui","臣妾身子不适，先告退了。","Chénqiè shēnzi bùshì, xiān gàotuì le.","Thần thiếp trong người không khỏe, xin cáo lui trước."]
-  ]
-},
 ];
 
 /* Bổ sung câu/từ vào chủ đề đã có: nối vào cuối nên ID cũ không đổi.
