@@ -32,9 +32,15 @@ jobs:
           echo "Zip: $ZIP | HTML: ${HTML:-dung ban trong zip}"
           unzip -oq "$ZIP" -d src
           if [ -n "$HTML" ]; then cp "$HTML" src/app/src/main/assets/index.html; fi
+          # so phien ban lay tu ten file html, vi du "Dropwords 1.4.html"
+          VER=$(echo "$HTML" | grep -oE '[0-9]+\.[0-9]+' | tail -n1 || true)
+          VER=${VER:-1.$GITHUB_RUN_NUMBER}
+          sed -i 's/android:label="[^"]*"/android:label="Dropwords"/' src/app/src/main/AndroidManifest.xml
+          sed -i "s/versionName .*/versionName \"$VER\"/" src/app/build.gradle
           gradle -p src assembleRelease -PverCode=$GITHUB_RUN_NUMBER
-          cp src/app/build/outputs/apk/release/app-release.apk ChuRoi-1.$GITHUB_RUN_NUMBER.apk
+          cp src/app/build/outputs/apk/release/app-release.apk Dropwords-$VER.apk
+          echo "VER=$VER" >> "$GITHUB_ENV"
       - name: Dang ban phat hanh
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create v1.$GITHUB_RUN_NUMBER ChuRoi-1.$GITHUB_RUN_NUMBER.apk --title "Chu Roi 1.$GITHUB_RUN_NUMBER" --notes "Tai file APK ben duoi"
+        run: gh release create v$VER-$GITHUB_RUN_NUMBER Dropwords-$VER.apk --title "Dropwords $VER" --notes "Tai file APK ben duoi"
