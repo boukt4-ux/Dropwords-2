@@ -10,6 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -19,8 +21,17 @@ jobs:
           gradle-version: '8.9'
       - name: Giai nen va build
         run: |
-          unzip -oq chu-roi-project.zip -d src
-          if [ -f index.html ]; then cp index.html src/app/src/main/assets/index.html; fi
+          # lay file moi tai len nhat, ten gi cung duoc
+          newest() {
+            git -c core.quotepath=off log --pretty=format: --name-only -- "$1" |
+              while IFS= read -r f; do if [ -f "$f" ]; then echo "$f"; break; fi; done
+          }
+          ZIP=$(newest '*.zip')
+          HTML=$(newest '*.html')
+          if [ -z "$ZIP" ]; then echo "::error::Chua co file .zip du an trong kho"; exit 1; fi
+          echo "Zip: $ZIP | HTML: ${HTML:-dung ban trong zip}"
+          unzip -oq "$ZIP" -d src
+          if [ -n "$HTML" ]; then cp "$HTML" src/app/src/main/assets/index.html; fi
           gradle -p src assembleRelease -PverCode=$GITHUB_RUN_NUMBER
           cp src/app/build/outputs/apk/release/app-release.apk ChuRoi-1.$GITHUB_RUN_NUMBER.apk
       - name: Dang ban phat hanh
